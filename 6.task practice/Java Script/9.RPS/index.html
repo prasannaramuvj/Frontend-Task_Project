@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .btn-game{
+    background-color:rgba(230,230,230);
+    color: black;
+    font-weight: bold;
+    padding: 10px 30px;
+    cursor: pointer;
+    border: none;
+  }
+  .is-toggled{
+    background-color: black;
+    color: white;
+  }
+
+</style>
+<body>
+  <button class="btn-game selector" onclick="button('.selector')">Gaming</button>
+  <button class="btn-game selector1" onclick="button('.selector1')">Music</button>
+  <button class="btn-game selector2" onclick="button('.selector2')">Playing</button>
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    function button(selector){
+
+      const buttons = document.querySelector(selector);
+      if(!buttons.classList.contains('is-toggled')){
+
+
+        turnoff();
+
+        buttons.classList.add('is-toggled');
+
+      }
+      else{
+        buttons.classList.remove('is-toggled');
+      }
+    }
+
+  
+
+
+
+    function turnoff(){
+      const prebutton = document.querySelector('.is-toggled');
+      if(prebutton){
+        prebutton.classList.remove('is-toggled');
+      }
+    }
+  </script>
+</body>
+</html>

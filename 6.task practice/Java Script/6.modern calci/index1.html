@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULATOR</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+    <h1 class="heading"> Calculator </h1>
+        <section class="calculator">
+            <div>
+            <p class="display" id="display">
+
+            </p>
+            <p class="line1">
+                <button onclick="updateCalculation('1')">1</button>
+                <button onclick="updateCalculation('2')">2</button>
+                <button onclick="updateCalculation('3')">3</button>
+            </p>
+            <p class="line1">
+                <button onclick="updateCalculation('4')">4</button>
+                <button onclick="updateCalculation('5')">5</button>
+                <button onclick="updateCalculation('6')">6</button>
+            </p>
+            <p class="line1">
+                <button onclick="updateCalculation('7')">7</button>
+                <button onclick="updateCalculation('8')">8</button>
+                <button onclick="updateCalculation('9')">9</button>
+            </p>
+            <p class="line1">
+                <button onclick="updateCalculation('0')">0</button>
+                <button class="one" onclick="updateCalculation('00')">00</button>
+                <button class="one" onclick="updateCalculation('000')">00</button>
+            </p>
+            <p class="line1 symbols">
+                <button onclick="updateCalculation('-')">-</button>
+                <button onclick="updateCalculation('*')">*</button>
+                <button onclick="updateCalculation('+')">+</button>
+            </p>
+            <p class="line1 symbols">
+                <button  onclick="updateCalculation('/')">/</button>
+                <button  onclick="updateCalculation('%')">%</button>
+                <button  onclick="updateCalculation('**')">^</button>
+            </p>
+            <p class="symbol">
+                <button onclick=" calculations = eval(calculations); 
+                console.log(calculations);document.getElementById('display').innerHTML=calculations;
+                          localStorage.setItem('calculation',calculations);
+                        ">Calculate</button>
+
+
+                <button onclick="calculations ='';document.getElementById('display').innerHTML=''">Reset</button>
+            </p> 
+            </div>
+        </section>
+
+
+        <p>hello</p>
+
+    
+
+    <script>
+        // document.getElementById("display").innerHTML=cal;
+        let calculations= localStorage.getItem('calculation');
+        function updateCalculation (value){
+          calculations += value;
+          console.log(calculations);
+          document.getElementById('display').innerHTML=calculations;
+        //   localStorage.setItem('calculation',calculations);
+
+        }
+        
+    </script>
+</body>
+</html>

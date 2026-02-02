@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Listener Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #box {
+      width: 100px;
+      height: 100px;
+      background-color: blue;
+      margin: 20px 0;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Event Listener Example</h1>
+  
+  <!-- Click & Double Click -->
+  <button id="clickBtn">Click Me</button>
+  <button id="dblClickBtn">Double Click Me</button>
+
+  <!-- Mouse Events -->
+  <div id="box"></div>
+
+  <!-- Keyboard Events -->
+  <input type="text" id="inputBox" placeholder="Type something here">
+
+  <!-- Change Event -->
+  <select id="selectBox">
+    <option value="">Choose an option</option>
+    <option value="Apple">Apple</option>
+    <option value="Banana">Banana</option>
+    <option value="Orange">Orange</option>
+  </select>
+
+  <!-- Submit Event -->
+  <form id="myForm">
+    <input type="text" placeholder="Enter your name" required>
+    <button type="submit">Submit Form</button>
+  </form>
+
+  <!-- Output Display -->
+  <p id="output"></p>
+
+  <script>
+    // Output element
+    const output = document.getElementById("output");
+
+    // 1. Load Event
+    window.addEventListener("load", () => {
+      output.textContent = "Page Loaded Successfully!";
+    });
+
+    // 2. Click Event
+    document.getElementById("clickBtn").addEventListener("click", () => {
+      output.textContent = "Button Clicked!";
+    });
+
+    // 3. Double Click Event
+    document.getElementById("dblClickBtn").addEventListener("dblclick", () => {
+      output.textContent = "Button Double-Clicked!";
+    });
+
+    // 4. Mouse Over and Mouse Out
+    const box = document.getElementById("box");
+    box.addEventListener("mouseover", () => {
+      box.style.backgroundColor = "green";
+      output.textContent = "Mouse Over the Box!";
+    });
+    box.addEventListener("mouseout", () => {
+      box.style.backgroundColor = "blue";
+      output.textContent = "Mouse Left the Box!";
+    });
+
+    // 5. Key Down and Key Up
+    const inputBox = document.getElementById("inputBox");
+    inputBox.addEventListener("keydown", (event) => {
+      output.textContent = `Key Down: ${event.key}`;
+    });
+    inputBox.addEventListener("keyup", (event) => {
+      output.textContent = `Key Released: ${event.key}`;
+    });
+
+    // 6. Change Event
+    document.getElementById("selectBox").addEventListener("change", (event) => {
+      output.textContent = `You selected: ${event.target.value}`;
+    });
+
+    // 7. Submit Event
+    document.getElementById("myForm").addEventListener("submit", (event) => {
+      event.preventDefault(); // Stop page reload
+      output.textContent = "Form Submitted Successfully!";
+    });
+  </script>
+</body>
+</html>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Properties Demo</title>
+</head>
+<body>
+  <div id="demo">
+    <span style="display:none">Hidden</span>Visible Text
+  </div>
+
+  <input id="inputBox" type="text" value="Hello">
+
+  <button id="btn" data-user="Prasanna" data-role="developer">Click</button>
+
+  <script>
+    const div = document.getElementById("demo");
+    const input = document.getElementById("inputBox");
+    const btn = document.getElementById("btn");
+
+    console.log("innerHTML:", div.innerHTML);     // <span style="display:none">Hidden</span>Visible Text
+    console.log("innerText:", div.innerText);     // Visible Text
+    console.log("textContent:", div.textContent); // HiddenVisible Text
+
+    console.log("Value:", input.value);           // Hello
+
+    console.log("Get Attribute:", btn.getAttribute("data-user")); // Prasanna
+    btn.setAttribute("data-role", "frontend-dev");
+    console.log("Updated Attribute:", btn.getAttribute("data-role")); // frontend-dev
+
+    console.log("outerHTML:", div.outerHTML); // Includes entire div
+    console.log("Dataset user:", btn.dataset.user); // Prasanna
+  </script>
+</body>
+</html>

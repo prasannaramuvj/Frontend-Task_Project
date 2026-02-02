@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form action="">
+  <div>
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Enter name" />
+  </div>
+
+  <div>
+    <label for="password">PassWord</label>
+    <input type="password" id="password"/>
+  </div>
+
+  <div>
+    <label for="age">Age</label>
+    <input type="number" id="age"/>
+  </div>
+
+
+
+  <div>
+    <input type ="radio" id="html" name="radio-html" value="html">
+    <label for="html">html</label>
+    <input type ="radio" id="css" name="radio-html" value="css">
+    <label for="css">css</label>
+    <input type ="radio" id="js" name="radio-html" value="js">
+    <label for="js">html</label>
+  </div>
+
+  <div>
+    <label for="date">Date</label>
+    <input type="date"  id="date"/>
+  </div>
+
+<div>
+  <lable for="cars">Select option</lable>
+  <select name="cars" id="cars">
+    <option value="">select</option>
+    <option value="html">HTML</option>
+    <option value="css">SS</option>
+  </select>
+</div>
+
+
+
+<div>
+  <label>
+    <input type="checkbox" value="java" name="skill"/>Java
+  </label>
+  <label>
+    <input type="checkbox" value="js" name="skill"/>Js
+  </label>
+  <label>
+    <input type="checkbox" value="C++" name="skill"/>C++
+  </label>
+</div>
+
+<div>
+  <textarea name="" id="" rows="2" cols="5"></textarea>
+</div>
+
+
+<div>
+<label for="img">Upload Image</label>
+<input type="file" id="img"/>
+</div>
+
+<div>
+  <label><input type="checkbox" value="" /> Agree above policy </label>
+</div>
+
+<div>
+  
+<label for="phone">Mobile Number</label>
+<input type="tel"  pattern="[0-9]{10}" id="phone"/>
+
+</div>
+
+<div>
+  
+<label for="range">Range</label>
+<input type="range" min="0"  max="50" step="20" id="range"/>
+</div>
+
+<div>
+  <label for="colorpicker"></label>
+<input type="color" id="colorpicker"/>
+</div>
+<button id="btn" type="submit"> change</button>
+</form>
+
+  
+</body>
+<script>
+  let form1 = document.querySelector("form");
+  let color = document.querySelector('#colorpicker');
+
+
+  form1.addEventListener('submit',(e)=>{
+    e.preventDefault();
+      const colour = color.value;
+      form1.style.backgroundColor = colour;
+  
+
+  })
+
+</script>
+</html>

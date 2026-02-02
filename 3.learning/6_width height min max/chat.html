@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Playground - Margin, Padding, Width & Height</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  section {
+    background: #fff;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+  h2 {
+    margin-top: 0;
+    color: #333;
+  }
+  .playground {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    background: #eef;
+    border: 1px dashed #999;
+    margin-top: 15px;
+    position: relative;
+  }
+  .box {
+    background: #4CAF50;
+    color: white;
+    padding: 10px;
+    text-align: center;
+  }
+  .controls {
+    margin-top: 10px;
+  }
+  label {
+    display: inline-block;
+    width: 120px;
+  }
+  input[type=range] {
+    width: 200px;
+  }
+  small {
+    display: block;
+    margin-top: 5px;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<h1>CSS Property Playground</h1>
+
+<!-- 1. Margin Auto -->
+<section>
+  <h2>1. Margin: auto</h2>
+  <div class="playground">
+    <div id="marginBox" class="box" style="width:100px; margin:auto;">
+      margin:auto
+    </div>
+  </div>
+  <div class="controls">
+    <label>Container Width:</label>
+    <input type="range" min="100" max="600" value="300" id="marginContainerWidth">
+  </div>
+</section>
+
+<!-- 2. Padding Auto (simulated) -->
+<section>
+  <h2>2. Padding: auto (simulated)</h2>
+  <small>*Note: CSS padding:auto is not standard — here we simulate with JavaScript to keep the box centered vertically/horizontally.</small>
+  <div class="playground" id="paddingContainer">
+    <div id="paddingBox" class="box" style="width:100px;">padding:auto</div>
+  </div>
+  <div class="controls">
+    <label>Padding Size:</label>
+    <input type="range" min="0" max="100" value="20" id="paddingSize">
+  </div>
+</section>
+
+<!-- 3. Width Auto -->
+<section>
+  <h2>3. Width: auto</h2>
+  <div class="playground" style="width:400px;">
+    <div id="widthAutoBox" class="box" style="width:auto;">Width auto adjusts to content</div>
+  </div>
+</section>
+
+<!-- 4. Height Auto -->
+<section>
+  <h2>4. Height: auto</h2>
+  <div class="playground" style="width:300px;">
+    <div id="heightAutoBox" class="box" style="height:auto; width:100%;">Height auto adjusts to content<br>Extra line<br>More content</div>
+  </div>
+</section>
+
+<!-- 5. Min/Max Width -->
+<section>
+  <h2>5. Min-width & Max-width</h2>
+  <div class="playground">
+    <div id="minMaxWidthBox" class="box" style="min-width:150px; max-width:300px;">
+      Resize me with slider
+    </div>
+  </div>
+  <div class="controls">
+    <label>Set Width:</label>
+    <input type="range" min="50" max="400" value="200" id="widthSlider">
+  </div>
+</section>
+
+<!-- 6. Min/Max Height -->
+<section>
+  <h2>6. Min-height & Max-height</h2>
+  <div class="playground" style="height:300px;">
+    <div id="minMaxHeightBox" class="box" style="min-height:50px; max-height:200px; overflow:auto;">
+      This box has min-height 50px and max-height 200px.<br>
+      Add more content to see scrolling.<br>
+      Lorem ipsum dolor sit amet.<br>
+      More lines...<br>
+      More lines...<br>
+      More lines...<br>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Set Height:</label>
+    <input type="range" min="20" max="300" value="100" id="heightSlider">
+  </div>
+</section>
+
+<script>
+  // Margin auto
+  document.getElementById('marginContainerWidth').addEventListener('input', function() {
+    document.querySelector('section:nth-of-type(1) .playground').style.width = this.value + 'px';
+  });
+
+  // Padding auto simulation
+  document.getElementById('paddingSize').addEventListener('input', function() {
+    let pad = this.value + 'px';
+    document.getElementById('paddingContainer').style.padding = pad;
+  });
+
+  // Min/Max width slider
+  document.getElementById('widthSlider').addEventListener('input', function() {
+    document.getElementById('minMaxWidthBox').style.width = this.value + 'px';
+  });
+
+  // Min/Max height slider
+  document.getElementById('heightSlider').addEventListener('input', function() {
+    document.getElementById('minMaxHeightBox').style.height = this.value + 'px';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+.header{
+  display: flex;
+  height:55px;
+  justify-content: space-between;
+  margin: 5px;
+  position: fixed;
+  top:0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: rgb(229, 237, 241);
+  z-index: 100;
+}
+.left-container{
+  display: flex;
+  align-items: center;
+}
+.middle-container{
+  flex:1;
+  max-width: 500px;
+  margin-left: 70px;
+  margin-right: 35px;
+  display: flex;
+  align-items: center;
+}
+.right-container{
+  width:180px;
+  display: flex;
+  margin-right: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-right:20px;
+  flex-shrink: 0;
+}
+.hamburger-menu{
+  height: 24px;
+  margin-right: 24px;
+  margin-left: 24px;
+}
+.youtube-logo{
+  width: 70px;
+}
+.input-box{
+  flex:1;
+  font-size: 16px;
+  height: 36px;
+  width: 0;
+  padding-left: 10px;
+  /* outline: none; */
+  border:1px solid rgb(192, 192, 192) ;
+  /* border-width: 1px;
+  border-style: solid;
+  border-color: rgb(192, 192, 192); */
+  border-radius: 2px;
+  box-shadow: inset 1px 2px 3px rgba(0, 0,0, 0.05);
+
+}
+.input-box::placeholder{
+  font-family: 'roboto',Arial;
+  font-size: 16px;
+
+}
+.btn-serach{
+  width: 66px;
+  height:40px;
+  background-color: rgb(240, 240, 240);
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgb(192, 192, 192);
+  margin-left:-1px;
+  margin-right: 10px;
+  position: relative;
+
+}
+
+.serach-img{
+  width: 25px;
+  margin-top: 4px;
+}
+.btn-voice{
+height: 40px;
+width: 40px;
+border-radius: 20px;
+border: none;
+  vertical-align: middle;
+  background-color: rgb(245, 245, 245);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+
+}
+.voice-img{
+  height: 20px;
+  width: 20px;
+
+}
+.upload{
+  width: 24px;
+}
+.youtube-app{
+  width: 24px;
+}
+.notification{
+  width: 24px;
+}
+.current-user-icon{
+  width: 32px;
+  border-radius: 16px;
+}
+.video-upload, .video-youtube-app,.notification-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tooltip{
+  background-color: lightgray;
+  padding: 5px 8px;
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  font-size: 12px;
+  
+}
+.btn-serach:hover .tooltip, .video-youtube-app:hover .tooltip, .btn-voice:hover .tooltip, .notification-container:hover .tooltip,
+.video-upload:hover .tooltip{
+  opacity: 1;
+}
+.notification-container{
+  position: relative;
+}
+.notification-no {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: bold;
+}
+.input-box:focus {
+  outline: 2px solid #0073e6;
+}
+.btn-serach:hover {
+  background-color: #e0e0e0;
+}

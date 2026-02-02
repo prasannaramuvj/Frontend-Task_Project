@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="model">
+  <h1>Modern Calculator</h1>
+  <section class="cal">
+  <p class="display-calculation pone"></p>
+  <p>
+    <button class="calculate-button" onclick = "calculation('1');">1</button>
+    <button class="calculate-button" onclick = "calculation('2');">2</button>
+    <button class="calculate-button" onclick = "calculation('3');">3</button>
+    <button class="calculate-button1" onclick = "calculation('+');">+</button>
+  </p>
+    <p>
+    <button class="calculate-button" onclick = "calculation('4');">4</button>
+    <button class="calculate-button" onclick = "calculation('5');">5</button>
+    <button class="calculate-button" onclick = "calculation('6');">6</button>
+    <button class="calculate-button1"onclick = "calculation('-');">-</button>
+  </p>
+   <p>
+    <button class="calculate-button" onclick = "calculation('7');" >7</button>
+    <button class="calculate-button" onclick = "calculation('8');">8</button>
+    <button class="calculate-button" onclick = "calculation('9');">9</button>
+    <button class="calculate-button1" onclick = "calculation('*');">*</button>
+  </p>
+   <p>
+    <button class="calculate-button" onclick = "calculation('0');">0</button>
+    <button class="calculate-button" onclick = "calculation('.');">.</button>
+    <button class="calculate-button" onclick = " updatevalue = eval(updatevalue);
+   localStorage.setItem('calculation',updatevalue);
+   displayCalculation()">=</button>
+    <button class="calculate-button1" onclick = "calculation('/');">/</button>
+  </p>
+   <p>
+    <button class="calculate-button" onclick = " updatevalue='';
+    localStorage.setItem('calculation',updatevalue);
+    displayCalculation()">Clear</button>
+  </p>
+  </section>
+  </div>
+  
+
+
+
+<script>
+    
+     let updatevalue = localStorage.getItem('calculation') ||'';
+  
+
+
+    function calculation(number){
+          
+           updatevalue +=number;
+          console.log(updatevalue);
+
+          displayCalculation();
+    }
+
+
+    function displayCalculation(){
+      document.querySelector('.display-calculation').innerHTML= updatevalue;
+    }
+
+
+
+
+</script>
+</body>
+</html>

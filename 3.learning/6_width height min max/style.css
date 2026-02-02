@@ -1,0 +1,21 @@
+
+
+#class1{
+    border: 1px solid red;
+    width:100%;
+}
+#class2{
+    border: 1px solid blue;
+    min-height: 100px;
+}
+#class3{
+    border: 1px solid black;
+   min-width:100px;
+}
+
+.card{
+    width:400px;
+    margin:0 auto;
+    border: 1px solid red;
+    padding: 10px;
+}

@@ -1,0 +1,16 @@
+.img{
+  /* min-width: 50%; */
+  height: 300px;
+  width: 200px;
+}
+img{
+  width: 100%;
+  display: block;
+  margin-bottom: 1em;
+}
+div{
+  columns:3 300px;
+  width: min(1000px,100%);
+  margin: 0 auto;
+  column-gap: 1em;
+}

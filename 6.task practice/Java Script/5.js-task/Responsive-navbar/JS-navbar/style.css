@@ -1,0 +1,79 @@
+body{
+  padding: 0;
+  margin: 0;
+  background-image: url('/Assests/pexels-arnie-chou-304906-1229042.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100vh;
+}
+
+nav {
+  padding: 0 15px;
+  background-color: burlywood;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  justify-content: space-between;
+}
+nav ul li{
+  display: inline-block;
+  margin: 0px 8px;
+}
+nav a {
+  text-decoration: none;
+}
+
+.logo{
+  font-size: 25px;
+  font-weight: bold;
+}
+
+
+.menu {
+ display: none;
+  cursor: pointer;
+}
+
+.menu-line {
+  background-color: #000;
+  height: 4px;
+  width: 30px;
+  margin-bottom: 4px;
+  /* border-radius: 2px; */
+  transition: all 0.3s ease;
+}
+
+@media (max-width:405px){
+
+  nav{
+    display: flex;
+    flex-direction: column;
+    padding: 10px 15px;
+  }
+
+  nav ul li{
+    display: block;
+    margin-bottom: 5px;
+  
+  }
+  .logo{
+    align-self: flex-start;
+    padding-top: 5px;
+  }
+  ul{
+    /* text-align: center; */
+    padding: 0;
+    display: none;
+    transition: 0.7s ease-in-out;
+  }
+  .menu{
+    display: block;
+    position:absolute;
+    right:25px;
+    top:20px;
+  }
+}
+.showmenu{
+  display: block;
+  transition: 0.5s ease;
+}

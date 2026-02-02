@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Min & Max Width / Height Playground</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+  }
+
+  .box {
+    background: #4CAF50;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .desc {
+    max-width: 250px;
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Width examples */
+  .min-width {
+    min-width: 200px;
+    width: 50px; /* Will expand to min-width */
+  }
+
+  .max-width {
+    max-width: 200px;
+    width: 400px; /* Will shrink to max-width */
+  }
+
+  .min-max-width {
+    min-width: 150px;
+    max-width: 250px;
+    width: 500px; /* Will shrink to max-width */
+  }
+
+  /* Height examples */
+  .min-height {
+    min-height: 150px;
+    height: 50px; /* Will expand to min-height */
+  }
+
+  .max-height {
+    max-height: 150px;
+    height: 300px; /* Will shrink to max-height */
+  }
+
+  .min-max-height {
+    min-height: 100px;
+    max-height: 200px;
+    height: 50px; /* Will expand to min-height */
+  }
+
+  .visual {
+    background: rgba(255,255,255,0.3);
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+
+<h1>Min & Max Width / Height Scenarios</h1>
+
+<!-- Min-width -->
+<div class="row">
+  <div class="box min-width">
+    Min-width: 200px <br>(width set to 50px)
+  </div>
+  <div class="desc">
+    <strong>Min-width:</strong> Forces the element to expand to at least 200px, ignoring the smaller width value.
+  </div>
+</div>
+
+<!-- Max-width -->
+<div class="row">
+  <div class="box max-width">
+    Max-width: 200px <br>(width set to 400px)
+  </div>
+  <div class="desc">
+    <strong>Max-width:</strong> Limits the element’s width to 200px, ignoring the larger width value.
+  </div>
+</div>
+
+<!-- Min-height -->
+<div class="row">
+  <div class="box min-height">
+    Min-height: 150px <br>(height set to 50px)
+    <div class="visual"></div>
+  </div>
+  <div class="desc">
+    <strong>Min-height:</strong> Forces the element’s height to be at least 150px even if height is smaller.
+  </div>
+</div>
+
+<!-- Max-height -->
+<div class="row">
+  <div class="box max-height">
+    Max-height: 150px <br>(height set to 300px)
+    <div class="visual"></div>
+  </div>
+  <div class="desc">
+    <strong>Max-height:</strong> Restricts the element’s height to 150px even if height is larger.
+  </div>
+</div>
+
+<!-- Min + Max Width -->
+<div class="row">
+  <div class="box min-max-width">
+    Min: 150px, Max: 250px <br>(width set to 500px)
+  </div>
+  <div class="desc">
+    <strong>Min + Max Width:</strong> Width is clamped between 150px and 250px regardless of the width property.
+  </div>
+</div>
+
+<!-- Min + Max Height -->
+<div class="row">
+  <div class="box min-max-height">
+    Min: 100px, Max: 200px <br>(height set to 50px)
+    <div class="visual"></div>
+  </div>
+  <div class="desc">
+    <strong>Min + Max Height:</strong> Height is clamped between 100px and 200px regardless of the height property.
+  </div>
+</div>
+
+</body>
+</html>

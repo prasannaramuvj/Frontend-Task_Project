@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validation Form</title>
+  <style>
+    .error { color: red; font-size: 14px; }
+    input { margin: 5px; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h2>User Form</h2>
+  <form id="userForm">
+    <label>Name:</label>
+    <input type="text" id="name">
+    <span id="nameError" class="error"></span><br>
+
+    <label>Age:</label>
+    <input type="number" id="age">
+    <span id="ageError" class="error"></span><br>
+
+    <label>Phone:</label>
+    <input type="text" id="phone">
+    <span id="phoneError" class="error"></span><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    let editIndex = localStorage.getItem("editIndex"); // if editing
+
+    // Pre-fill form if editing
+    if(editIndex !== null){
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      let user = users[editIndex];
+      if(user){
+        document.getElementById("name").value = user.name;
+        document.getElementById("age").value = user.age;
+        document.getElementById("phone").value = user.phone;
+      }
+      localStorage.removeItem("editIndex");
+    }
+
+    // Validation functions
+    function validateName() {
+      let name = document.getElementById("name").value.trim();
+      if(name === ""){
+        document.getElementById("nameError").innerText = "Name is required";
+        return false;
+      }
+      document.getElementById("nameError").innerText = "";
+      return true;
+    }
+
+    function validateAge() {
+      let age = document.getElementById("age").value;
+      if(age === "" || age <= 0){
+        document.getElementById("ageError").innerText = "Enter valid age";
+        return false;
+      }
+      document.getElementById("ageError").innerText = "";
+      return true;
+    }
+
+    function validatePhone() {
+      let phone = document.getElementById("phone").value;
+      let regex = /^[0-9]{10}$/;
+      if(!regex.test(phone)){
+        document.getElementById("phoneError").innerText = "Enter valid 10-digit number";
+        return false;
+      }
+      document.getElementById("phoneError").innerText = "";
+      return true;
+    }
+
+    // Run validation when user types or leaves field
+    document.getElementById("name").addEventListener("input", validateName);
+    document.getElementById("age").addEventListener("input", validateAge);
+    document.getElementById("phone").addEventListener("input", validatePhone);
+
+    document.getElementById("userForm").onsubmit = function(e){
+      e.preventDefault();
+      if(validateName() && validateAge() && validatePhone()){
+        let name = document.getElementById("name").value.trim();
+        let age = document.getElementById("age").value;
+        let phone = document.getElementById("phone").value;
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        if(editIndex !== null && editIndex !== undefined){
+          users[editIndex] = {name, age, phone};
+        }else{
+          users.push({name, age, phone});
+        }
+
+        localStorage.setItem("users", JSON.stringify(users));
+        window.location.href = "table.html";
+      }
+    }
+  </script>
+</body>
+</html>
+

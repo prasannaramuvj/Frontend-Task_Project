@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button onclick = "console.log(`show quantity ${cardQuantity}`);
+  document.querySelector('.cardreader').innerHTML=`show quantity ${cardQuantity}`;">show quantity</button>
+  <button onclick = "updateCardquantity(1);">+1</button>
+  <button onclick = "updateCardquantity(2) ">+2</button>
+  <button onclick = "updateCardquantity(3) ">+3</button>
+  <button onclick = "updateCardquantity(4)">+4</button>
+  <button onclick = "updateCardquantity(5)">+5</button>
+  <button onclick = "updateCardquantity(-1)">Remove card</button>
+  <button onclick = "updateCardquantity(-2)">-2</button>
+  <p class="cardreader"></p>
+
+
+  <button onclick = " cardQuantity =0;console.log(`show quantity ${cardQuantity}`);
+  document.querySelector('.cardreader').innerHTML = 'card quantity:0';">Reset</button>
+  <script>
+
+
+
+
+
+      function fun(cardQuantity){
+        document.querySelector('.cardreader').innerHTML = `card quantity: ${cardQuantity}`;
+
+      }
+
+
+
+      let cardQuantity = 0;
+
+      function updateCardquantity(value){
+        
+
+        if( cardQuantity+value > 10){
+          alert('card is full');
+
+          return;
+        }
+        else if(cardQuantity+value <0){
+          alert('stack is empty');
+
+          return;
+          
+        }
+        else{
+        cardQuantity+=value;
+        fun(cardQuantity);
+        console.log(`show quantiy ${cardQuantity}`);
+
+        }
+
+
+      }
+
+
+  
+  </script>
+</body>
+</html>

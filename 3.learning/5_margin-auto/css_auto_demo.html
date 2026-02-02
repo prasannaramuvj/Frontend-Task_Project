@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>auto values in CSS</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+section {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+h2 {
+  font-size: 1.1em;
+  margin-bottom: 8px;
+}
+
+/* Padding:auto demonstration */
+.pad-parent {
+  width: 200px;
+  height: 100px;
+  border: 1px dashed gray;
+  background: #fef3c7;
+}
+.pad-auto {
+  background: #93c5fd;
+  padding: auto; /* not valid, will be ignored */
+}
+
+/* Width:auto demonstration */
+.width-parent {
+  border: 1px dashed gray;
+  background: #ecfccb;
+}
+.width-auto {
+  background: #fca5a5;
+  width: auto; /* default: fill available space for block elements */
+}
+
+/* Height:auto demonstration */
+.height-parent {
+  width: 200px;
+  border: 1px dashed gray;
+  background: #ede9fe;
+}
+.height-auto {
+  background: #fbbf24;
+  height: auto; /* default: fit content height */
+}
+</style>
+</head>
+<body>
+
+<h1>CSS auto Value Behavior</h1>
+
+<section>
+<h2>1️⃣ padding:auto</h2>
+<div class="pad-parent">
+  <div class="pad-auto">
+    Padding:auto is not valid in CSS — ignored by browsers.
+  </div>
+</div>
+</section>
+
+<section>
+<h2>2️⃣ width:auto</h2>
+<div class="width-parent">
+  <div class="width-auto">
+    Width:auto → Default width behavior.
+    <br>For block elements: fills container's width.
+    <br>For inline/inline-block: fits content width.
+  </div>
+</div>
+</section>
+
+<section>
+<h2>3️⃣ height:auto</h2>
+<div class="height-parent">
+  <div class="height-auto">
+    Height:auto → Adjusts height based on content (default).
+    <br>Add more lines here to increase height automatically.
+  </div>
+</div>
+</section>
+
+</body>
+</html>

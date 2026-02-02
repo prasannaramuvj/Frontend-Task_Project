@@ -1,0 +1,19 @@
+body{
+  background-color:rgb(16, 14, 14);
+  color:white
+}
+.calculate-button{
+  height:70px;
+  width:70px;
+  border: none;
+  border-radius: 50px;
+  background-color: rgb(51,51,51);
+  color:white;
+}
+.calculate-button1{
+  height:70px;
+  width:70px;
+  border-radius: 50px;
+  background-color: rgb(243, 113, 32);
+  color: white;
+}

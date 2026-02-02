@@ -1,0 +1,32 @@
+body{
+  font-family:ARIAL;
+}
+.input,.input-style{
+  display: grid;
+  grid-template-columns: 200px 200px 150px;
+  gap:10px;
+}
+.input{
+  margin-bottom: 10px;
+}
+.todo-btn{
+  font-size: 15px;
+  padding: 10px;
+}
+.add-btn{
+  background-color: green;
+  border: none;
+  color:white;
+}
+.del-btn{
+  padding: 10px;
+  font-size: 15px;
+  background-color: red;
+  border: none;
+  color: #fff;
+}
+.js-div{
+  font-size: 15px;
+  padding: 10px;
+  text-align:start;
+}

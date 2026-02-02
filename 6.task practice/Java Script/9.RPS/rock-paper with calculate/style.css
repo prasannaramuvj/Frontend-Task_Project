@@ -1,0 +1,35 @@
+.subscribed{
+  border: none;
+  background-color: black;
+  color: white;
+  font-weight:bold;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 50px;
+  margin-bottom: 40px;
+}
+.is-subscribed{
+  background-color: rgba(240,240,240);
+  color:black;
+}
+
+body{
+  font-family:Arial;
+}
+.input-button{
+  padding: 10px;
+  font-size: 15px;
+  
+}
+.cal-button{
+  padding: 12px 15px;
+  background-color: green;
+  border: none;
+  color: white;
+}
+
+/* ------------------------------------------------------------------------------------------------- */
+
+.calculateInput1{
+  color:red;
+}

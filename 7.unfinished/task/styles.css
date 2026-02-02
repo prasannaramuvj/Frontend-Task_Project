@@ -1,0 +1,91 @@
+/* Section padding */
+.page-section {
+  padding: 6rem 0;
+}
+
+/* Timeline base container */
+.timeline {
+  position: relative;
+  padding: 0;
+  list-style: none;
+}
+
+/* Vertical line using :before pseudo-element */
+.timeline:before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -1.5px;
+  content: "";
+  width: 3px;
+  background-color: #e9ecef;
+}
+
+/* Timeline list items */
+.timeline > li {
+  position: relative;
+  min-height: 50px;
+  margin-bottom: 50px;
+}
+
+/* Timeline panels (left side) */
+.timeline > li .timeline-panel {
+  float: left;
+  width: 41%;
+  padding: 0 20px 20px 30px;
+  text-align: right;
+  border: 1px solid #e9ecef;
+  background-color: #fff;
+  border-radius: 2px;
+}
+
+/* Timeline panels (right side when inverted) */
+.timeline > li.timeline-inverted > .timeline-panel {
+  float: right;
+  text-align: left;
+  padding: 0 30px 20px 20px;
+}
+
+/* Timeline circle images */
+.timeline > li .timeline-image {
+  position: absolute;
+  z-index: 100;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  margin-left: -50px;
+  text-align: center;
+  color: white;
+  border: 7px solid #e9ecef;
+  border-radius: 100%;
+  background-color: #ffc800;
+}
+@media (min-width: 768px) {
+  .timeline > li .timeline-panel {
+    float: left;
+    width: 41%;
+    padding: 0 20px 20px 30px;
+    text-align: right;
+  }
+
+  .timeline > li.timeline-inverted > .timeline-panel {
+    float: right;
+    text-align: left;
+    padding: 0 30px 20px 20px;
+  }
+}
+@media (min-width: 992px) {
+  .timeline > li .timeline-image {
+    width: 150px;
+    height: 150px;
+    margin-left: -75px;
+  }
+}
+@media (min-width: 1200px) {
+  .timeline > li .timeline-image {
+    width: 170px;
+    height: 170px;
+    margin-left: -85px;
+  }
+}

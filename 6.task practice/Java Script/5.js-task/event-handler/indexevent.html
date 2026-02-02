@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Listener with LocalStorage</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #box {
+      width: 100px;
+      height: 100px;
+      background-color: blue;
+      margin: 20px 0;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+    #savedData {
+      margin-top: 20px;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 5px;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Event Listener + LocalStorage Example</h1>
+  
+  <!-- Click & Double Click -->
+  <button id="clickBtn">Click Me</button>
+  <button id="dblClickBtn">Double Click Me</button>
+
+  <!-- Mouse Events -->
+  <div id="box"></div>
+
+  <!-- Keyboard Events -->
+  <input type="text" id="inputBox" placeholder="Type something here">
+
+  <!-- Change Event -->
+  <select id="selectBox">
+    <option value="">Choose an option</option>
+    <option value="Apple">Apple</option>
+    <option value="Banana">Banana</option>
+    <option value="Orange">Orange</option>
+  </select>
+
+  <!-- Submit Event -->
+  <form id="myForm">
+    <input type="text" id="nameField" placeholder="Enter your name" required>
+    <button type="submit">Submit Form</button>
+  </form>
+
+  <!-- Output Display -->
+  <p id="output"></p>
+
+  <!-- LocalStorage Display -->
+  <div id="savedData">
+    <h3>Saved Data (From LocalStorage):</h3>
+    <ul id="savedList"></ul>
+    <button id="clearData">Clear Saved Data</button>
+  </div>
+
+  <script>
+    const output = document.getElementById("output");
+    const savedList = document.getElementById("savedList");
+
+    // Load previously saved data on page load
+    window.addEventListener("load", () => {
+      output.textContent = "Page Loaded Successfully!";
+      displaySavedData();
+    });
+
+    // Helper function to save to LocalStorage
+    function saveData(action, value) {
+      const existingData = JSON.parse(localStorage.getItem("userActions")) || [];
+      existingData.push({ action, value, time: new Date().toLocaleString() });
+      localStorage.setItem("userActions", JSON.stringify(existingData));
+      displaySavedData();
+    }
+
+    // Display saved data on the page
+    function displaySavedData() {
+      const data = JSON.parse(localStorage.getItem("userActions")) || [];
+      savedList.innerHTML = "";
+      data.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.time} - [${item.action}] ${item.value}`;
+        savedList.appendChild(li);
+      });
+    }
+
+    // Clear LocalStorage
+    document.getElementById("clearData").addEventListener("click", () => {
+      localStorage.removeItem("userActions");
+      displaySavedData();
+      output.textContent = "All saved data cleared!";
+    });
+
+    // 1. Click Event
+    document.getElementById("clickBtn").addEventListener("click", () => {
+      output.textContent = "Button Clicked!";
+      saveData("Click", "Clicked the 'Click Me' button");
+    });
+
+    // 2. Double Click Event
+    document.getElementById("dblClickBtn").addEventListener("dblclick", () => {
+      output.textContent = "Button Double-Clicked!";
+      saveData("Double Click", "Double-clicked the 'Double Click Me' button");
+    });
+
+    // 3. Mouse Over and Mouse Out
+    const box = document.getElementById("box");
+    box.addEventListener("mouseover", () => {
+      box.style.backgroundColor = "green";
+      output.textContent = "Mouse Over the Box!";
+      saveData("Mouse Over", "Hovered over the box");
+    });
+    box.addEventListener("mouseout", () => {
+      box.style.backgroundColor = "blue";
+      output.textContent = "Mouse Left the Box!";
+      saveData("Mouse Out", "Moved away from the box");
+    });
+
+    // 4. Key Down and Key Up
+    const inputBox = document.getElementById("inputBox");
+    inputBox.addEventListener("keydown", (event) => {
+      output.textContent = `Key Down: ${event.key}`;
+    });
+    inputBox.addEventListener("keyup", (event) => {
+      output.textContent = `Key Released: ${event.key}`;
+      saveData("Key Released", `Released key: ${event.key}`);
+    });
+
+    // 5. Change Event
+    document.getElementById("selectBox").addEventListener("change", (event) => {
+      output.textContent = `You selected: ${event.target.value}`;
+      saveData("Select Change", `Selected: ${event.target.value}`);
+    });
+
+    // 6. Submit Event
+    document.getElementById("myForm").addEventListener("submit", (event) => {
+      event.preventDefault(); // Stop page reload
+      const name = document.getElementById("nameField").value;
+      output.textContent = `Form Submitted! Welcome, ${name}`;
+      saveData("Form Submit", `Submitted name: ${name}`);
+      document.getElementById("nameField").value = ""; // Clear input
+    });
+  </script>
+</body>
+</html>
+

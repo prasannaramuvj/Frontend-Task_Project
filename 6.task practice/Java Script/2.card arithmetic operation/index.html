@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button onclick = "console.log(`show quantity ${cardQuantity}`);">show quantity</button>
+  <button onclick = " if(cardQuantity + 1> 10){
+                    console.log('card is full');}
+                     else{
+                      cardQuantity++;
+                      console.log(`show quantity ${cardQuantity}`);
+                    }">+1</button>
+  <button onclick = " if(cardQuantity+2 > 10){
+                      console.log('card is full');}
+                      else{
+                        cardQuantity+=2;
+                        console.log(`show quantity ${cardQuantity}`);
+                      }">+2</button>
+  <button onclick = "  if(cardQuantity+3 > 10){
+                      console.log('card is full');}
+                      else{
+                        cardQuantity+=3;
+                        console.log(`show quantity ${cardQuantity}`);
+                      }">+3</button>
+  <button onclick = " if(cardQuantity+4 > 10){
+                      console.log('card is full');}
+                      else{
+                        cardQuantity+=4;
+                        console.log(`show quantity ${cardQuantity}`);
+                      }">+4</button>
+  <button onclick = " if(cardQuantity+5 > 10){
+                      console.log('card is full');}
+                      else{
+                        cardQuantity+=5;
+                        console.log(`show quantity ${cardQuantity}`);
+                      }">+5</button>
+  <button onclick = "if(cardQuantity-1 <0){
+                    alert('stack empyt');
+                     }
+                     else if(cardQuantity-1> 10){
+                      console.log('card is full');}
+                      else{
+                        cardQuantity-=1;
+                        console.log(`show quantity ${cardQuantity}`);
+                      }">Remove card</button>
+  <button onclick = " if(cardQuantity-2 < 0){
+                      alert('stack empty');
+                     }
+                      else if(cardQuantity-2 > 10){
+                      console.log('card is full');}
+                      else{
+                        cardQuantity-=2;
+                        console.log(`show quantity ${cardQuantity}`);
+                      }">-2</button>
+  <button onclick = " cardQuantity =0;console.log(`show quantity ${cardQuantity}`);">Reset</button>
+  <script>
+    // const num = 14;
+    // let name = 'Prasanna';
+    // if(num >= 6 && num <=12){
+    //   console.log(`good morning ${name}`);
+    // }
+    // else if( num >=13 && num <= 17){
+    //   console.log(`good afternoon ${name}`);
+    // }
+    // else{
+    //   console.log(`good night ${name}`);
+    // }
+
+    // let age = 10;
+    // let isholiday = false;
+    //  if(age <=0){
+    //   console.log('invalid age');
+    //  }
+    // else if((age <=6 || age >=65) && !isholiday){
+    //   console.log('discount');
+    // }
+    // else{
+    //   console.log('no -discount');
+    // }
+
+
+  //   const coin = Math.random();
+  //   let result;
+  //   let guess ='tail';
+  //   result = (coin < 0.5)?'head':'tail';
+  //  console.log(guess === result ? 'win' : 'lose');
+  let cardQuantity = 0;
+
+  
+  </script>
+</body>
+</html>

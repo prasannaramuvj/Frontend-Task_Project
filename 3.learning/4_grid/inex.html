@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- <div class="container">
+    <div class="item-1" style="background-color: blue;">1
+    </div>
+    <div class="item-2" style="background-color: brown;">2
+    </div>
+    <div class="item-3" style="background-color: burlywood;">3
+    </div>
+    <div class="item-4" style="background-color:orangered;">4
+    </div>
+    <div class="item-5" style="background-color:yellow;">5
+    </div>
+    <div class="item-6" style="background-color: yellowgreen;">6
+    </div>
+    <div class="item-7" style="background-color: blue;">7
+    </div>
+    <div class="item-8" style="background-color: brown;">8
+    </div>
+    <div class="item-9" style="background-color: burlywood;">9
+    </div>
+  </div> -->
+  <!-- <style>
+/* .grid-container {
+  display: grid;
+  /* grid-template-columns: repeat(3, 1fr); */
+  /* grid-template-columns: repeat(3, minmax(100px, 1fr)); */
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+
+
+  gap: 15px;
+}
+.item {
+  background: lightgreen;
+  padding: 30px;
+  text-align: center;
+  font-weight: bold;
+} */
+</style> -->
+
+<!-- <div class="grid-container">
+  <div class="item">A</div>
+  <div class="item">B</div>
+  <div class="item">C</div>
+  <div class="item">D</div>
+  <div class="item">E</div>
+</div> -->
+<style>
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "sidebar content"
+    "footer .";
+  gap: 10px;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background: lightblue;
+  padding: 20px;
+}
+
+.content {
+  grid-area: content;
+  background: lightgreen;
+  padding: 20px;
+}
+
+.footer {
+  grid-area: footer;
+  background: lightcoral;
+  padding: 20px;
+}
+</style>
+
+<div class="grid-container">
+  <div class="sidebar">Sidebar</div>
+  <div class="content">Main Content</div>
+  <div class="footer">Footer</div>
+</div>
+
+</body>
+</html>

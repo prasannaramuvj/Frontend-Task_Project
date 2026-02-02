@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p>YouTube Subscribe Button</p>
+  <button onclick = " subscribe()"; class = "js-subscribe-button subscribed">Subscribe</button>
+  <div>
+  <p>Rock Paper Scissor</p>
+   <a href="index.html">click here</a>
+  </div>
+
+  <p>Amazon Shipping Calculator</p>
+  <p>Orders under $40 = +$10 shipping.</p>
+  <p>Orders over $40 = FREE shipping.</p>
+  <div>
+    <input type="number" placeholder="enter the cost" class="js-input-button input-button" onkeydown="Eventonclickof(event)">
+    <button class="cal-button" onclick ="inputcalculate();">Calculate</button>
+    <p class="calculateInput"></p>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+
+
+
+    function Eventonclickof(event){
+            if(event.key === 'Enter'){
+            inputcalculate();}
+          
+      }
+
+    function inputcalculate(){
+      const Elementinput = document.querySelector('.js-input-button');
+      let inputValue =Number( Elementinput.value) * 100;
+      if(inputValue < 4000){
+       inputValue +=1000;
+      }
+      document.querySelector('.calculateInput').innerHTML= `$ ${inputValue/100}`;
+      }
+
+
+    function subscribe(){
+    const buttonelement = document.querySelector('.js-subscribe-button');
+      if(buttonelement.innerText === 'Subscribe')
+        {
+          buttonelement.innerHTML = 'Subscribed';
+          buttonelement.classList.add('is-subscribed');
+        }
+      else{
+          buttonelement.innerHTML='Subscribe';
+          buttonelement.classList.remove('is-subscribed');
+        }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Min/Max Width & Height Playground</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f4f4f4;
+  }
+  h1 {
+    text-align: center;
+  }
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  .demo {
+    background: white;
+    border: 2px solid #ccc;
+    padding: 15px;
+    flex: 1 1 300px;
+    box-sizing: border-box;
+    border-radius: 8px;
+  }
+  .box {
+    background: lightblue;
+    border: 2px solid blue;
+    margin: 10px auto;
+    transition: all 0.3s ease;
+    text-align: center;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+  .controls {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  input[type="range"] {
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<h1>Min/Max Width & Height Playground</h1>
+
+<div class="container">
+
+  <!-- Min Width -->
+  <div class="demo">
+    <h3>Min Width</h3>
+    <div id="minWidthBox" class="box" style="min-width:150px; width:150px; height:100px;">
+      min-width: 150px
+    </div>
+    <div class="controls">
+      Width: <input type="range" min="50" max="400" value="150"
+        oninput="updateBox('minWidthBox', this.value, null)">
+    </div>
+  </div>
+
+  <!-- Max Width -->
+  <div class="demo">
+    <h3>Max Width</h3>
+    <div id="maxWidthBox" class="box" style="max-width:200px; width:200px; height:100px;">
+      max-width: 200px
+    </div>
+    <div class="controls">
+      Width: <input type="range" min="50" max="400" value="200"
+        oninput="updateBox('maxWidthBox', this.value, null)">
+    </div>
+  </div>
+
+  <!-- Min Height -->
+  <div class="demo">
+    <h3>Min Height</h3>
+    <div id="minHeightBox" class="box" style="min-height:100px; width:150px; height:100px;">
+      min-height: 100px
+    </div>
+    <div class="controls">
+      Height: <input type="range" min="50" max="300" value="100"
+        oninput="updateBox('minHeightBox', null, this.value)">
+    </div>
+  </div>
+
+  <!-- Max Height -->
+  <div class="demo">
+    <h3>Max Height</h3>
+    <div id="maxHeightBox" class="box" style="max-height:150px; width:150px; height:150px;">
+      max-height: 150px
+    </div>
+    <div class="controls">
+      Height: <input type="range" min="50" max="300" value="150"
+        oninput="updateBox('maxHeightBox', null, this.value)">
+    </div>
+  </div>
+
+  <!-- Min & Max Width -->
+  <div class="demo">
+    <h3>Min + Max Width</h3>
+    <div id="minMaxWidthBox" class="box" style="min-width:100px; max-width:250px; width:150px; height:100px;">
+      min-width: 100px<br>max-width: 250px
+    </div>
+    <div class="controls">
+      Width: <input type="range" min="50" max="400" value="150"
+        oninput="updateBox('minMaxWidthBox', this.value, null)">
+    </div>
+  </div>
+
+  <!-- Min & Max Height -->
+  <div class="demo">
+    <h3>Min + Max Height</h3>
+    <div id="minMaxHeightBox" class="box" style="min-height:80px; max-height:200px; width:150px; height:100px;">
+      min-height: 80px<br>max-height: 200px
+    </div>
+    <div class="controls">
+      Height: <input type="range" min="50" max="300" value="100"
+        oninput="updateBox('minMaxHeightBox', null, this.value)">
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function updateBox(id, width, height) {
+    const box = document.getElementById(id);
+    if (width !== null) box.style.width = width + 'px';
+    if (height !== null) box.style.height = height + 'px';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .container{
+    display: grid;
+    grid-template-columns:repeat(3,400px);
+    grid-template-rows: repeat(3,200px);
+    /* align-items: center;
+    justify-content: center; */
+    gap:20px;
+
+  }
+   .header{
+    grid-column:1/5;
+    grid-row: 1/3;
+  }
+
+
+  
+  .aside{
+    grid-column: 1/3;
+  }
+  .content{
+    grid-column: 3/5;
+  }
+  .footers{
+    grid-column: 1/5;
+  }
+</style>
+<body>
+  
+
+  <!-- <div class="container">
+    <div class="item1" style="background-color: aqua;">1</div>
+    <div class="item1" style="background-color: olive;">2</div>
+    <div class="item1" style="background-color: red;">3</div>
+    <div class="item1" style="background-color: orange;">4</div>
+    <div class="item1" style="background-color: darkgray;">5</div>
+    <div class="item1" style="background-color: darkgreen;">6</div>
+    <div class="item1" style="background-color: blueviolet;">7</div>
+    <div class="item1" style="background-color: brown;">8</div>
+    <div class="item1" style="background-color: chartreuse;">9</div>
+  </div> -->/
+  <div class="container">
+    <div class="header" style="background-color: aquamarine;">header</div>
+    <div class="aside" style="background-color: blue;">aside</div>
+    <div class="content" style="background-color: blueviolet;">maincontent</div>
+    <div class="footers" style="background-color: brown;">footer</div>
+  </div>
+</body>
+</html>

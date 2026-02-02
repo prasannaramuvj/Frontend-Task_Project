@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>margin:auto Demo</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+section {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+h2 {
+  font-size: 1.1em;
+  margin-bottom: 8px;
+}
+/* 1. Block + width set → Works */
+.box1 {
+  width: 200px;
+  background: lightblue;
+  margin: auto;
+  padding: 10px;
+  text-align: center;
+}
+
+/* 2. Block + width 100% → No Centering */
+.box2 {
+  width: 100%;
+  background: lightcoral;
+  margin: auto;
+  padding: 10px;
+}
+
+/* 3. Inline elements → No Centering (Use text-align) */
+.inline-item {
+  background: lightgreen;
+  margin: auto; /* no effect */
+}
+.parent1 {
+  text-align: center; /* correct method for inline */
+  background: #f0f0f0;
+  padding: 10px;
+}
+
+/* 4. Flexbox child + margin:auto → Works Both Directions */
+.parent2 {
+  display: flex;
+  height: 200px;
+  background: lightyellow;
+}
+.child {
+  margin: auto;
+  background: lightseagreen;
+  padding: 10px;
+  color: white;
+}
+
+/* 5. Absolute positioned + all sides set + margin:auto → Works Both Directions */
+.parent3 {
+  position: relative;
+  height: 200px;
+  background: lavender;
+}
+.child2 {
+  position: absolute;
+  top: 0; bottom: 0; left: 0; right: 0;
+  margin: auto;
+  height: 50px;
+  width: 100px;
+  background: orange;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 6. Floated elements → No Centering */
+.float-box {
+  float: left;
+  width: 100px;
+  background: pink;
+  margin: auto; /* won't center */
+  padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>margin:auto Behavior Examples</h1>
+
+<section>
+<h2>1️⃣ Block + width set → Works (Horizontal Center)</h2>
+<div class="box1">Centered</div>
+</section>
+
+<section>
+<h2>2️⃣ Block + width 100% → No Centering</h2>
+<div class="box2">Full Width (No Center)</div>
+</section>
+
+<section>
+<h2>3️⃣ Inline elements → No Centering (Use text-align)</h2>
+<div class="parent1">
+  <span class="inline-item">Inline Element</span>
+</div>
+</section>
+
+<section>
+<h2>4️⃣ Flexbox child + margin:auto → Works (Both Directions)</h2>
+<div class="parent2">
+  <div class="child">Centered Both Ways</div>
+</div>
+</section>
+
+<section>
+<h2>5️⃣ Absolute positioned + all sides set + margin:auto → Works (Both Directions)</h2>
+<div class="parent3">
+  <div class="child2">Centered</div>
+</div>
+</section>
+
+<section>
+<h2>6️⃣ Floated elements → No Centering</h2>
+<div class="parent4">
+  <div class="float-box">Float Left</div>
+</div>
+</section>
+
+</body>
+</html>

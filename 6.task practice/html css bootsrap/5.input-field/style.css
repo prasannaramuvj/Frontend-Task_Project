@@ -1,0 +1,29 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing:border-box;
+}
+div.lost{
+    border-radius: 10px;
+    background: black;
+    color:white;
+    width:290px;
+    padding: 4px;;
+}
+div.red{
+    border-radius: 10px;
+    background: yellow;
+    color:black;
+    width:290px;
+    padding:4px;
+}
+label,input{
+    width: 100px;
+    display:inline-block;
+}
+button{
+    border-radius: 20px;
+    background: white;
+    text-align: justify;
+    padding 10px;
+}
