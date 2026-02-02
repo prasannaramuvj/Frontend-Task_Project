@@ -1,0 +1,70 @@
+body{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  height: 100vh;
+  font-family: 'Courier New', Courier, monospace;
+}
+.password-container{
+  background-color: aquamarine;
+  border-radius: 10px;
+  padding: 10px;
+}
+.password-box{
+  border: 2px solid black;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.password-box input{
+  background-color: transparent;
+  outline: none;
+  border: none;
+  padding: 10px;
+  letter-spacing: 3px;
+}
+
+.password-box input::placeholder{
+  letter-spacing: 0;
+}
+.btn{
+  background-color: red;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+.fa-copy{
+  cursor: pointer;
+  opacity: 0.2;
+}
+.fa-copy:hover{
+  opacity: 1;
+}
+
+.alert-container {
+  position: fixed;
+  width: 300px;
+  height: 50px;
+  background-color: lightgreen;
+  right: 20px;
+  bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  transition: 0.4s;
+}
+.btn:hover{
+  background-color: green;
+}
+
+.active{
+  right: -300px;
+}
